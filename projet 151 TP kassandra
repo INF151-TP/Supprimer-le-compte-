@@ -1,0 +1,39 @@
+# fac_project
+projet de TD
+
+import java.util.Scanner;
+
+public class ConsultationSolde {
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        // Demander combien d'utilisateurs
+        System.out.print("Combien d'utilisateurs voulez-vous enregistrer ? : ");
+        int n = input.nextInt();
+
+        // Créer un tableau vide pour stocker les soldes
+        double[] soldes = new double[n];
+
+        // Remplir le tableau
+        System.out.println("\n=== ENREGISTREMENT DES SOLDES ===");
+        for (int i = 0; i < n; i++) {
+            System.out.print("Entrez le solde de l'utilisateur " + i + " : ");
+            soldes[i] = input.nextDouble();
+        }
+
+        // Consultation du solde
+        System.out.println("\n=== CONSULTATION DE SOLDE ===");
+        System.out.print("Entrez votre numéro d'utilisateur (0 à " + (n - 1) + ") : ");
+        int numero = input.nextInt();
+
+        // Vérification
+        if (numero >= 0 && numero < n) {
+            System.out.println("Votre solde est : " + soldes[numero] + " FCFA");
+        } else {
+            System.out.println("Numéro invalide !");
+        }
+
+        input.close();
+    }
+}
