@@ -1,0 +1,149 @@
+
+
+import java.util.Scanner;
+import java.time.LocalDate;
+public class Transaction{
+private static final int MAXTRANSACTIONS=100;//nombre maximum de transactions que l'on peut stocker
+//Tableaux privees pour un seul compte===
+private static String[] dates=new String[MAXTRANSACTIONS];//stocke le date de chaque transaction
+private static String[] types=new String[MAXTRANSACTIONS];//stocke le type depot,retrait,virement
+private static double[] montants =new double[MAXTRANSACTIONS];//stock le montant de chaque transaction
+private static double[] soldes=new double[MAXTRANSACTIONS];//stocke la solde apres chaque transaction
+private static String[] details=new String[MAXTRANSACTIONS];//stocke les details supplementaires (ex:compte destinataire)
+    //VARIABLES GENERALES====
+private static int nbTransactions=0;//Compteur du nombre de transactions effectuees
+private static double solde=0;//solde actuel du Compte
+   //METHODE PRIVEES: ENREGISTRER UNE TRANSACTION
+private static void enregistrerTransaction(String type,double montant,String info)
+{
+    if(nbTransactions<MAXTRANSACTIONS)
+    {
+dates[nbTransactions]=LocalDate.now().toString();//stocke la date actuel
+types[nbTransactions]=type;
+montants[nbTransactions]=montant;//stocke le montant
+soldes[nbTransactions]=solde;//stocke le solde apres transaction
+details[nbTransactions]=info;//stocke les details supplememtaires
+nbTransactions++;
+    }
+    else{
+System.out.println("transaction history full");
+    }
+}
+//====METHOD DEPOT====
+public static void deposer(double montant)
+{
+    solde+=montant;
+    enregistrerTransaction("Depot",montant,"-");//enregistre la transacation
+    System.out.println("depot effectue. solde :"+solde);//Affiche le nouveau solde
+}
+//===METHODE RETRAIT====
+private static void retirer(double montant)
+{
+    if(montant<=solde)
+    {
+        solde-=montant;
+        enregistrerTransaction("retrait", montant,"-");
+        System.out.println("retrait effectue. solde :"+solde);
+
+    }
+    else{
+        System.out.println("solde insuffisant !");
+    }
+}
+//==METHODE VIREMENT==
+private static void virer(double montant,String compteDestinataire)
+{
+    if((montant!=0)&&(montant<=solde))
+    {
+        solde-=montant;
+        //Enregistre la transaction uniquement pour notre compte
+        enregistrerTransaction("virement :", montant ,"vers compte :"+compteDestinataire);
+        System.out.println("virement effectue solde :"+solde);
+    }
+    else{
+        System.out.println("solde insuffisant pour virement!");
+    }
+}
+//====METHODE :AFFICHER L'HISTORIQUE COMPLET===
+private static void afficherHistorique()
+{
+    System.out.println("===HISTORIQUE DES TRANSACTIONS===");
+    for(int i=0;i<nbTransactions;i++)
+    {//Parcout tous les transactions
+        System.out.println(dates[i]+" |type effectue : " +types[i]+" |montant :"+montants[i]+"| solde :"+soldes[i]+"|"+details[i]);
+    }
+}
+public static void recherchepardate(String dateRecherchee)
+{
+    boolean trouve=false;
+    //flag pour savoir si on trouve une transactions
+    System.out.println("\n===TRANSACTIONS DU"+dateRecherchee+"===");
+    for(int i=0;i<nbTransactions;i++)
+    {
+        if(dates[i].equals(dateRecherchee))
+        {
+            //compares la date
+            System.out.println(dates[i]+"|"+types[i]+"|"+montants[i]+"| Solde:"+soldes[i]+"|"+details[i]);
+            trouve=true;//marque que l'on trouve au moins une transaction
+        }
+    }
+    if(!trouve)
+    {
+        System.out.println("Aucune transaction pour cette date");//message si rien trouve
+    }
+}
+//METHODE PRINCIPALE
+public static void main(String[] args)
+{
+Scanner sc=new Scanner(System.in);
+int choix;
+do{
+    //Boucle principale du menu
+    System.out.println("\n====MENU BANQUE====");
+    System.out.println("1.depot");
+    System.out.println("2.retrait");
+    System.out.println("3.virement");
+    System.out.println("4.Afficher l'historique");
+    System.out.println("0.Quitter");
+    System.out.print("votre choix:");
+    choix=sc.nextInt();
+
+switch(choix)
+{
+    
+    case 1:
+        System.out.print("montant a deposer :");
+        deposer(sc.nextDouble());
+        break;
+        case 2:
+        System.out.print("montant a retirer :");
+        retirer(sc.nextDouble());
+        break;
+        case 3:
+        System.out.print("montant a virer :");
+        double montantvirer=sc.nextDouble();
+        sc.nextLine();//vider le buffer avant de lire le compte destinataire
+        System.out.print("compte destinataire");
+        String compte=sc.nextLine();
+        virer(montantvirer,compte);
+        break;
+        case 4:
+            afficherHistorique();
+            break;
+        case 5://Recherche transactions par date
+        sc.nextLine();
+        System.out.print("entrez la date(yyyy--mm-dd):");
+        String date=sc.nextLine();
+        recherchepardate(date);
+        break;
+        case 0://Quitterle programme
+            System.out.println("Fin du programme.");
+                break;
+        default://choix invalide
+                System.out.println("choix invalid");      
+
+}
+}while(choix!=0);
+sc.close();//ferme le scanner
+}
+}
