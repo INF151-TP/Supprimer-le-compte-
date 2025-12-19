@@ -1,0 +1,92 @@
+# fac_project
+projet de TD
+
+
+
+
+import java.util.Scanner;
+import java.util.Arrays;
+
+public class GIThub {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String[] utilisateurs = new String[0]; // Tableaux pour identifiants et mot de passe
+        String[] motsDePasse = new String[0];
+        boolean continuer = true;
+        while (continuer) {
+            System.out.println("Menu");
+            System.out.println("1. Se connecter");
+            System.out.println("2. Ajouter un utilisateur");
+            System.out.println("Supprimer un utilisateur");
+            System.out.println("4. Quitter");
+            System.out.println("Choisissez une option:");
+            int choix = sc.nextInt();
+            sc.nextLine();
+            switch (choix) {
+                case 1: // connexion
+                    System.out.print("Identifiant:");
+                    String login = sc.nextLine();
+                    System.out.print("Mot de passe;");
+                    String mdp = sc.nextLine();
+                    boolean connecte = false;
+                    for (int i = 0; i < utilisateurs.length; i++) {
+                        if (utilisateurs[i].equals(login) && motsDePasse[i].equals(mdp)) {
+                            connecte = true;
+                            break;
+                        }
+                    }
+                    if (connecte) {
+                        System.out.println("Connexion reussie ! Bienvenue" + login + "!");
+                    } else {
+                        System.out.println("Identifiant ou mot de passe incorrect.");
+                    }
+                    break;
+                case 2: // Ajouter un utilisateur
+                    System.out.print("Nouvel identifiant :");
+                    String newLogin = sc.nextLine();
+                    System.out.print("Mot de passe :");
+                    String newMdp = sc.nextLine(); // Augmenter les tableaux
+                    utilisateurs = Arrays.copyOf(utilisateurs, utilisateurs.length + 1);
+                    utilisateurs[utilisateurs.length - 1] = newMdp;
+                    System.out.println("Utilisateur Ajouter !");
+                    break;
+                case 3: // Supprimer un utilisateur
+                    System.out.print("Identifiant a supprimer :");
+                    String suplogin = sc.nextLine();
+                    int index = -1;
+                    for (int i = 0; i < utilisateurs.length; i++) {
+                        if (utilisateurs[i].equals(suplogin)) {
+                            index = i;
+                            break;
+                        }
+                    }
+                    if (index != -1) {
+                        // Creer de nouveaux tableaux sans l'utilisateur supprimer
+                        String[] tempUsers = new String[utilisateurs.length - 1];
+                        String[] tempMdp = new String[motsDePasse.length - 1];
+                        int j = 0;
+                        for (int i = 0; i < utilisateurs.length; i++) {
+                            if (i != index) {
+                                tempUsers[j] = utilisateurs[i];
+                                tempMdp[j] = motsDePasse[i];
+                                j++;
+                            }
+                        }
+                        utilisateurs = tempUsers;
+                        motsDePasse = tempMdp;
+                        System.out.println("utilisateur supprimer !");
+                    } else {
+                        System.out.println("Utilisateur non trouver.");
+                    }
+                    break;
+                case 4:
+                    continuer = false;
+                    System.out.println("Au revoir !");
+                    break;
+                default:
+                    System.out.println("option invalide.");
+            }
+        }
+        sc.close();
+    }
+}
