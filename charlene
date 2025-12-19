@@ -1,0 +1,91 @@
+import java.util.ArrayList;
+import java.util.Date;
+
+public class Main {
+
+    // ===== Classe Client =====
+    static class Client {
+        private String nom;
+        private String idClient;
+
+        public Client(String nom, String idClient) {
+            this.nom = nom;
+            this.idClient = idClient;
+        }
+
+        public String getNom() {
+            return nom;
+        }
+
+        public String getIdClient() {
+            return idClient;
+        }
+    }
+
+    // ===== Classe Transaction =====
+    static class Transaction {
+        private String type;
+        private double montant;
+        private Date date;
+
+        public Transaction(String type, double montant) {
+            this.type = type;
+            this.montant = montant;
+            this.date = new Date();
+        }
+
+        @Override
+        public String toString() {
+            return type + " de " + montant + " le " + date;
+        }
+    }
+
+    // ===== Classe Compte =====
+    static class Compte {
+        private String numero;
+        private double solde;
+        private Client client;
+        private ArrayList<Transaction> transactions;
+
+        public Compte(String numero, Client client) {
+            this.numero = numero;
+            this.client = client;
+            this.solde = 0;
+            this.transactions = new ArrayList<>();
+        }
+
+        public void deposer(double montant) {
+            solde += montant;
+            transactions.add(new Transaction("Dépôt", montant));
+        }
+
+        public void retirer(double montant) {
+            if (montant <= solde) {
+                solde -= montant;
+                transactions.add(new Transaction("Retrait", montant));
+            } else {
+                System.out.println("Solde insuffisant !");
+            }
+        }
+
+        public void afficherInfos() {
+            System.out.println("Client : " + client.getNom());
+            System.out.println("Numéro du compte : " + numero);
+            System.out.println("Solde : " + solde);
+            System.out.println("Transactions :");
+            for (Transaction t : transactions) {
+                System.out.println("- " + t);
+            }
+        }
+    }
+
+    // ===== MAIN =====
+    public static void main(String[] args) {
+        Client client = new Client("Charlène", "C001");
+        Compte compte = new Compte("ACC123", client);
+
+        compte.deposer(5000);
+        compte.retirer(2000);
+        compte.afficherInfos();
+    }
+}
