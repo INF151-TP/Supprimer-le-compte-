@@ -1,0 +1,36 @@
+
+import java.util.scanner;
+     public class Bankdeposit {
+        public static void main(string[]args) {
+    scanner =new scanner (system.in)
+    // sample customer data ;
+            string[]accountNumber ("A103","A102","A103");
+            double[]balances =(10000 ,15000 , 20000);
+       system.out.print("Enter your account Number");
+      string accNum =input.nextline ();
+    //search for the account
+    int index =-1;
+    for(int i = 0;  i<account Number.lenght;i++) {
+        if(account Number[i] equals (accNum)) {
+            index = i;
+            break;
+        }
+             }
+             if (index == -1) {
+                system.out.println ("Account not found");
+        }
+       else {
+        system.out.println ("current balance :$ +balances [index]");
+        system.out.print ("Enter the amount deposit") ;
+            double amount = input.nextdouble() ;
+             if (amount<=0) {
+                system.out.println ("invalid deposit:") ;
+            }
+            else {
+                balance + = deposit;
+                system.out.println ("deposit successful!") ;
+            }
+       }
+                           input.closed();
+        }
+     }
